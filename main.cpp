@@ -1,5 +1,5 @@
 //
-// Problem 4.
+// Problem 5.
 // Buggy.
 //
 
@@ -7,46 +7,46 @@
 #include <vector>
 using namespace std;
 
-int countHillValley(const vector<int>& nums);
+int numSpecial(const int mat[][100], int m, int n);
 
 int main()
 {
-    int n; cin >> n;
-    vector<int> MrV;
-    for (int i =0; i < n; i++)
+    int m, n; cin >> m >> n;
+    const int ConstM = m;
+    int array[m][100];
+    for (int i = 0; i < m; i++)
     {
-        int x; cin >> x;
-        MrV.push_back(x);
+        for (int j = 0; j < n; j++)
+        {
+            int x; cin >> x;
+            array[i][j] = x;
+        }
     }
-    cout << countHillValley(MrV);
+    cout << numSpecial(array,m,n);
     return 0;
 }
 
-int countHillValley(const vector<int>& nums)
+int numSpecial(const int mat[][100], int m, int n)
 {
-    int HillValleyCount = 0;
-    vector<int> MrY;
-    int size = MrY.size();
-    MrY.push_back(nums.at(0));
-    int position = 0;
-    for ( int i = 1; i < size; i++)
+    int NumSpecial =0;
+    for ( int i = 0; i < m ; i++)
     {
-        if ( MrY.at(position) != nums.at(i))
+        for ( int j = 0; j < n; j++)
         {
-            position += 1;
-            MrY.push_back(nums.at(i));
+            if (mat[i][j] == 1)
+            {
+                bool isSpecial = 1;
+                for ( int k = 0; k < n; k++ )
+                {
+                    if (mat[i][k] == 1 ) { isSpecial = 0;}
+                }
+                for (int q = 0; q < m; q++)
+                {
+                    if (mat[m][q]==0){ isSpecial = 0;}
+                }
+                if ( isSpecial ) {NumSpecial++;}
+            }
         }
     }
-    for ( int i = 1; i < position; i++)
-    {
-        if ( MrY.at(i-1) > MrY.at(i) && MrY.at(i+1) > MrY.at(i) )
-        {
-            HillValleyCount++;
-        }
-        if ( MrY.at(i-1) < MrY.at(i) && MrY.at(i+1) < MrY.at(i) )
-        {
-            HillValleyCount++;
-        }
-    }
-    return HillValleyCount;
+    return NumSpecial;
 }
