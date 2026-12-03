@@ -1,52 +1,39 @@
 //
-// Problem 5.
-// Buggy.
+// Problem 6.
 //
 
 #include <iostream>
 #include <vector>
 using namespace std;
 
-int numSpecial(const int mat[][100], int m, int n);
+
 
 int main()
 {
-    int m, n; cin >> m >> n;
-    const int ConstM = m;
-    int array[m][100];
-    for (int i = 0; i < m; i++)
+    int n; cin >> n;
+    const int m = n;
+    int arr[m];
+    arr[0] = 0;
+    if (m >= 2 )
     {
-        for (int j = 0; j < n; j++)
+        arr [1] = 1;
+        for (int i = 0; i < n; i++ )
         {
-            int x; cin >> x;
-            array[i][j] = x;
-        }
-    }
-    cout << numSpecial(array,m,n);
-    return 0;
-}
-
-int numSpecial(const int mat[][100], int m, int n)
-{
-    int NumSpecial =0;
-    for ( int i = 0; i < m ; i++)
-    {
-        for ( int j = 0; j < n; j++)
-        {
-            if (mat[i][j] == 1)
+            if ( i % 2 == 0)
             {
-                bool isSpecial = 1;
-                for ( int k = 0; k < n; k++ )
-                {
-                    if (mat[i][k] == 1 ) { isSpecial = 0;}
-                }
-                for (int q = 0; q < m; q++)
-                {
-                    if (mat[m][q]==0){ isSpecial = 0;}
-                }
-                if ( isSpecial ) {NumSpecial++;}
+                arr[i] = 2 * arr[ i / 2] ;
+            }
+            else
+            {
+                arr [ i ] = arr[ (i - 1) / 2 ] + arr[ (i - 1) / 2 + 1 ];
+
             }
         }
     }
-    return NumSpecial;
+    return 0;
+}
+
+int getMaximumGenerated(int n)
+{
+    vector<int> V;
 }
