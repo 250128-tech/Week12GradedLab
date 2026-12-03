@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(MyProject)
+project(CLionProjects)
 
 # Set the C++ standard (e.g., 17, 20, or 23)
 set(CMAKE_CXX_STANDARD 20)
