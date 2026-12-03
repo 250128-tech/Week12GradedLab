@@ -17,8 +17,9 @@ int main()
     {
         int x; cin >> x;
         V.push_back(x);
-        cout << findMiddleIndex(V);
+
     }
+    cout << findMiddleIndex(V);
     return 0;
 }
 
